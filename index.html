@@ -2,8 +2,7 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2D4ZETDX8"></script>
+    <!-- Google Analytics 4 (LCP 경량화: gtag.js 185 KB 는 load 뒤 idle 에 fetchpriority=low 로 지연 로드, GA4 page_view 발화 유지) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -11,6 +10,26 @@
       }
       gtag('js', new Date());
       gtag('config', 'G-D2D4ZETDX8');
+      (function () {
+        var gtagLoaded = false;
+        function loadGtag() {
+          if (gtagLoaded) return;
+          gtagLoaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-D2D4ZETDX8';
+          s.setAttribute('fetchpriority', 'low');
+          document.head.appendChild(s);
+        }
+        if (document.readyState === 'complete') {
+          loadGtag();
+        } else {
+          window.addEventListener('load', function () {
+            if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, { timeout: 1200 });
+            else setTimeout(loadGtag, 200);
+          }, { once: true });
+        }
+      })();
     </script>
     <meta
       name="viewport"
@@ -40,7 +59,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%9A%3C/text%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-BIoJS19N.js"></script>
+    <script type="module" crossorigin fetchpriority="high" src="./assets/index-BIoJS19N.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/style-B1MROwmB.css">
   </head>
   <body>
@@ -125,6 +144,7 @@
           <span class="wx-t">WZD</span>
           <a href="https://netgamer.github.io/wzd-hub/?utm_source=egg_gacha&amp;utm_medium=referral&amp;utm_campaign=wzd_hub" target="_blank" rel="noopener">전체 서비스</a>
           <a href="https://netgamer.github.io/dragon-survivor/?utm_source=egg_gacha&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener">드래곤 서바이버</a>
+          <a href="https://netgamer.github.io/dragon-survivor/landing/?utm_source=egg_gacha&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener">드래곤 서바이버 소개</a>
         </nav>
       </section>
 
@@ -139,7 +159,7 @@
           <div class="hatch-stage" id="hatchStage">
             <div class="egg-wrap" id="eggWrap" role="button" tabindex="0" aria-label="알 부화시키기">
               <div class="egg-glow" aria-hidden="true"></div>
-              <img id="hatchEggImg" alt="부화를 기다리는 알" draggable="false" />
+              <img id="hatchEggImg" alt="부화를 기다리는 알" draggable="false" decoding="async" />
               <svg class="egg-cracks" viewBox="0 0 200 240" aria-hidden="true">
                 <path class="crack c1" d="M100 18 L86 62 L106 84 L88 122" />
                 <path class="crack c2" d="M100 18 L118 58 L98 92 L118 126" />
