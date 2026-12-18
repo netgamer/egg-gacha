@@ -99,6 +99,22 @@
           </button>
         </div>
         <p class="hint" id="hint">알을 뽑으면 도감에 기록돼요</p>
+
+        <style>
+          /* WZD 상호링크 행 (패치 v1.0.0) — 본문 흐름 안에 들어가 레이아웃을 밀지 않는다 */
+          #wzd-xlink{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;
+            margin:2px 0 0;padding:6px 2px 0;border-top:1px solid rgba(255,255,255,.07);
+            font-family:inherit;font-size:11.5px;font-weight:600;line-height:1.5;letter-spacing:-.01em;color:#8d86a8}
+          #wzd-xlink .wx-t{font-weight:800;letter-spacing:.1em;color:#ffd166;opacity:.95}
+          #wzd-xlink a{color:#cfc6ee;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:1px}
+          #wzd-xlink a:hover,#wzd-xlink a:focus-visible{color:#fff;border-bottom-color:#ffd166}
+        </style>
+        <nav id="wzd-xlink" aria-label="WZD 서비스 바로가기">
+          <span class="wx-t">WZD</span>
+          <a href="https://netgamer.github.io/wzd-hub/?utm_source=egg_gacha&amp;utm_medium=referral&amp;utm_campaign=wzd_hub" target="_blank" rel="noopener">전체 서비스</a>
+          <a href="https://netgamer.github.io/dragon-survivor/?utm_source=egg_gacha&amp;utm_medium=referral&amp;utm_campaign=dragon_survivor" target="_blank" rel="noopener">드래곤 서바이버</a>
+          <a href="https://netgamer.github.io/fish_slop/?utm_source=egg_gacha&amp;utm_medium=referral&amp;utm_campaign=fish_slop" target="_blank" rel="noopener">Fishslop</a>
+        </nav>
       </section>
 
       <!-- egg → dragon hatch stage -->
